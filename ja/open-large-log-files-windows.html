@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大きいテキストファイルやログファイルを Windows で開く方法</title>
+<meta name="description" content="メモ帳が固まるほど大きいファイルは、PowerShell で必要な部分だけ読むか、全体を読み込まないビューアで開きます。コマンドの例とソフトの選び方をまとめました。">
+<link rel="canonical" href="https://fledgelabs-org.github.io/ja/open-large-log-files-windows.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fledge Labs">
+<meta property="og:title" content="大きいテキストファイルやログファイルを Windows で開く方法">
+<meta property="og:description" content="メモ帳が固まるほど大きいファイルは、PowerShell で必要な部分だけ読むか、全体を読み込まないビューアで開きます。コマンドの例とソフトの選び方をまとめました。">
+<meta property="og:url" content="https://fledgelabs-org.github.io/ja/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="en" href="https://fledgelabs-org.github.io/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="de" href="https://fledgelabs-org.github.io/de/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="es" href="https://fledgelabs-org.github.io/es/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="fr" href="https://fledgelabs-org.github.io/fr/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="id" href="https://fledgelabs-org.github.io/id/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="it" href="https://fledgelabs-org.github.io/it/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ja" href="https://fledgelabs-org.github.io/ja/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ko" href="https://fledgelabs-org.github.io/ko/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="pl" href="https://fledgelabs-org.github.io/pl/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="pt" href="https://fledgelabs-org.github.io/pt/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ru" href="https://fledgelabs-org.github.io/ru/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="vi" href="https://fledgelabs-org.github.io/vi/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="x-default" href="https://fledgelabs-org.github.io/open-large-log-files-windows.html">
+<meta property="og:image" content="https://fledgelabs-org.github.io/img/og-textnest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "大きいテキストファイルやログファイルを Windows で開く方法", "description": "メモ帳が固まるほど大きいファイルは、PowerShell で必要な部分だけ読むか、全体を読み込まないビューアで開きます。コマンドの例とソフトの選び方をまとめました。", "inLanguage": "ja", "datePublished": "2026-12-28", "dateModified": "2026-12-31", "mainEntityOfPage": "https://fledgelabs-org.github.io/ja/open-large-log-files-windows.html", "image": "https://fledgelabs-org.github.io/img/og-textnest.jpg", "author": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}, "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "大きなログファイルを開く方法(メモ帳で開けないとき)Windows", "description": "メモ帳では大きすぎるログや TXT を開く方法。PowerShell で末尾を読むか、1,400 万行を専用ビューアーで絞り込みます。", "thumbnailUrl": "https://fledgelabs-org.github.io/img/v-kHz8ezy9344.webp", "uploadDate": "2026-12-31T12:00:00+07:00", "duration": "PT1M20S", "embedUrl": "https://www.youtube.com/embed/kHz8ezy9344", "url": "https://www.youtube.com/watch?v=kHz8ezy9344", "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fledge Labs", "item": "https://fledgelabs-org.github.io/ja/"}, {"@type": "ListItem", "position": 2, "name": "大きいテキストファイルやログファイルを Windows で開く方法"}]}]</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav class="w"><a class="b" href="/ja/">Fledge Labs</a><a href="/ja/#apps">アプリ</a><a href="/ja/#guides">ガイド</a><a href="/ja/#contact">サポート</a></nav></header>
+<main class="w">
+<article class="r">
+<h1>大きいテキストファイルやログファイルを Windows で開く方法</h1>
+<p class="lede">メモ帳が固まるほど大きいファイルは、PowerShell で必要な部分だけ読むか、全体を読み込まないビューアで開きます。コマンドの例とソフトの選び方をまとめました。</p>
+<figure class="v"><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=ja&gt;&lt;style&gt;*{margin:0}img{width:100%;height:100vh;object-fit:cover;display:block}b{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:#fff;color:#5b3fd1;box-shadow:0 2px 12px #0006;font:26px/54px sans-serif;text-align:center}a:focus-visible b{outline:4px solid #ffd54a}&lt;/style&gt;&lt;a href=&#x27;https://www.youtube-nocookie.com/embed/kHz8ezy9344?autoplay=1&amp;hl=ja&amp;cc_load_policy=1&amp;cc_lang_pref=ja&#x27; aria-label=&quot;大きなログファイルを開く方法(メモ帳で開けないとき)Windows&quot;&gt;&lt;img src=&#x27;/img/v-kHz8ezy9344.webp&#x27; alt=&#x27;&#x27;&gt;&lt;b&gt;&amp;#9654;&lt;/b&gt;&lt;/a&gt;" title="大きなログファイルを開く方法(メモ帳で開けないとき)Windows" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption>大きなログファイルを開く方法(メモ帳で開けないとき)Windows · 1:20 · <a href="https://youtu.be/kHz8ezy9344">YouTube</a></figcaption></figure>
+<p>メモ帳で開くのはやめましょう。パソコンに最初から入っている PowerShell で必要な部分だけ読むか、ファイル全体をメモリに読み込まないビューアを使います。.log ファイルの中身はただのテキストなので、.log、.txt、.csv のどれも同じ方法で開けます。</p>
+<div class="t"><table><thead><tr><th>やりたいこと</th><th>使うもの</th></tr></thead><tbody><tr><td>小さいファイルを読む</td><td>メモ帳（右クリックして <b>プログラムから開く</b>）</td></tr><tr><td>最初や最後の行を見る</td><td>PowerShell</td></tr><tr><td>特定の単語を含む行を抜き出す</td><td>PowerShell</td></tr><tr><td>スクロール、検索、見比べ</td><td>klogg や TextNest のような大容量向けのビューア</td></tr></tbody></table></div>
+<h2>普通のエディターが固まる理由</h2>
+<p>多くのエディターは、ファイル全体を読み終えてから操作できるようになります。数百 MB なら時間がかかり、数 GB ならメモリが足りなくなることもあります。Excel でも解決しません。1 枚のシートは 1,048,576 行までです。</p>
+<h2>PowerShell で読む</h2>
+<p>エクスプローラーでフォルダーを開き、アドレスバーをクリックして <code>powershell</code> と入力し、Enter を押します。<code>app.log</code> は自分のファイル名に置き換えてください。</p>
+<p>最初の 50 行と、最後の 50 行を表示します。</p>
+<pre><code>Get-Content app.log -TotalCount 50
+Get-Content app.log -Tail 50</code></pre>
+<p>書き込まれた行をその場で表示します。Ctrl+C で終わります。</p>
+<pre><code>Get-Content app.log -Tail 20 -Wait</code></pre>
+<p>ERROR を含む行だけを、別の小さなファイルに保存します。</p>
+<pre><code>Select-String -Path app.log -Pattern "ERROR" | ForEach-Object Line | Set-Content errors.txt</code></pre>
+<p>数 GB のファイルでは、最後のコマンドに数分かかることがあります。</p>
+<h2>大容量向けのビューアで開く</h2>
+<p><b>klogg</b> は無料のオープンソース ソフトです。ディスクから直接読み、検索結果を 2 つ目の欄に表示します。編集はできません。</p>
+<p><b>TextNest</b> は私たちが作っている有料アプリで、7 日間無料で試せます。最新の SSD での私たちのテストでは、1 GB・1,430 万行のログの最初の行が約 0.2 秒で表示されました。入力しながら行を絞り込み、行番号へ移動し、書き込み中のログを追いかけ、編集して保存することもできます。体験期間が終わっても、開く、検索する、絞り込むことは続けられます。編集を続けるには一度だけ購入が必要です。</p>
+<h2>うまく表示されないとき</h2>
+<ul><li><b>文字化けする。</b> <code>Get-Content</code> のコマンドに <code>-Encoding UTF8</code> を付けます。</li><li><b>ファイルが使用中と出る。</b> 書き込んでいるプログラムがロックしている可能性があります。コピーを作って、そちらを開いてください。</li><li><b>改行がなく 1 行だけ。</b> 改行なしで書き出されたファイルもあります。行単位のコマンドは役に立たないので、別の形式で出力してもらいましょう。</li></ul>
+<h2>ログを人に送る前に</h2>
+<p>ログには、ユーザー名、アドレス、アクセスキーが含まれることがあります。必要な行だけを送り、その前に中身を読んで確認しましょう。</p>
+<div class="cta"><img src="/img/textnest.png" alt="" width="56" height="56"><div><h3><a href="/ja/textnest.html">TextNest</a></h3><p>巨大なログやテキストファイルを Windows で開く</p></div><a class="btn" href="https://apps.microsoft.com/detail/9npcpkdg0jgf?cid=web-ja-g-textnest&amp;hl=ja-JP">Microsoft Store で無料で試す</a></div>
+</article>
+<h2>他のガイド</h2><ul class="grid"><li><a href="/ja/how-to-get-a-desktop-pet-on-windows.html"><img src="/img/slimenest.png" alt="" width="48" height="48" loading="lazy"><div><h3>デスクトップマスコットの入れ方と消し方（Windows 11）</h3></div></a></li><li><a href="/ja/open-xlsx-without-office.html"><img src="/img/cellnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>XLSX ファイルを開く方法、Excel や Office なしで</h3></div></a></li><li><a href="/ja/open-visio-files-without-visio.html"><img src="/img/diagramnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>VSDX（Visio）ファイルを開く方法、Visio なしで</h3></div></a></li></ul>
+</main>
+<footer><div class="w"><nav aria-label="言語"><a href="/open-large-log-files-windows.html" lang="en" hreflang="en">English</a><a href="/de/open-large-log-files-windows.html" lang="de" hreflang="de">Deutsch</a><a href="/es/open-large-log-files-windows.html" lang="es" hreflang="es">Español</a><a href="/fr/open-large-log-files-windows.html" lang="fr" hreflang="fr">Français</a><a href="/id/open-large-log-files-windows.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/it/open-large-log-files-windows.html" lang="it" hreflang="it">Italiano</a><b lang="ja">日本語</b><a href="/ko/open-large-log-files-windows.html" lang="ko" hreflang="ko">한국어</a><a href="/pl/open-large-log-files-windows.html" lang="pl" hreflang="pl">Polski</a><a href="/pt/open-large-log-files-windows.html" lang="pt" hreflang="pt">Português</a><a href="/ru/open-large-log-files-windows.html" lang="ru" hreflang="ru">Русский</a><a href="/vi/open-large-log-files-windows.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><p>&copy; 2026 Fledge Labs. <a href="mailto:fledgelabs@gmail.com">fledgelabs@gmail.com</a></p><p>このサイトは Cookie、アクセス解析、広告を使用していません。Windows、Microsoft Store、Microsoft 365 は Microsoft グループの商標です。その他の名称は各所有者に帰属します。Fledge Labs は独立した開発者です。</p></div></footer>
+</body>
+</html>

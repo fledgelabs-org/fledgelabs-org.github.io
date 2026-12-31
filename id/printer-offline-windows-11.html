@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer offline di Windows 11: cara mengatasinya</title>
+<meta name="description" content="Printer menyala, tetapi Windows menulis offline. Periksa enam hal ini berurutan, dari yang tercepat sampai solusi permanen.">
+<link rel="canonical" href="https://fledgelabs-org.github.io/id/printer-offline-windows-11.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fledge Labs">
+<meta property="og:title" content="Printer offline di Windows 11: cara mengatasinya">
+<meta property="og:description" content="Printer menyala, tetapi Windows menulis offline. Periksa enam hal ini berurutan, dari yang tercepat sampai solusi permanen.">
+<meta property="og:url" content="https://fledgelabs-org.github.io/id/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="en" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="de" href="https://fledgelabs-org.github.io/de/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="es" href="https://fledgelabs-org.github.io/es/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="fr" href="https://fledgelabs-org.github.io/fr/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="id" href="https://fledgelabs-org.github.io/id/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="it" href="https://fledgelabs-org.github.io/it/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ja" href="https://fledgelabs-org.github.io/ja/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ko" href="https://fledgelabs-org.github.io/ko/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pl" href="https://fledgelabs-org.github.io/pl/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pt" href="https://fledgelabs-org.github.io/pt/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ru" href="https://fledgelabs-org.github.io/ru/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="vi" href="https://fledgelabs-org.github.io/vi/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="x-default" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<meta property="og:image" content="https://fledgelabs-org.github.io/img/og-traynest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Printer offline di Windows 11: cara mengatasinya", "description": "Printer menyala, tetapi Windows menulis offline. Periksa enam hal ini berurutan, dari yang tercepat sampai solusi permanen.", "inLanguage": "id", "datePublished": "2026-12-28", "dateModified": "2026-12-31", "mainEntityOfPage": "https://fledgelabs-org.github.io/id/printer-offline-windows-11.html", "image": "https://fledgelabs-org.github.io/img/og-traynest.jpg", "author": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}, "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fledge Labs", "item": "https://fledgelabs-org.github.io/id/"}, {"@type": "ListItem", "position": 2, "name": "Printer offline di Windows 11: cara mengatasinya"}]}]</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav class="w"><a class="b" href="/id/">Fledge Labs</a><a href="/id/#apps">Aplikasi</a><a href="/id/#guides">Panduan</a><a href="/id/#contact">Dukungan</a></nav></header>
+<main class="w">
+<article class="r">
+<h1>Printer offline di Windows 11: cara mengatasinya</h1>
+<p class="lede">Printer menyala, tetapi Windows menulis offline. Periksa enam hal ini berurutan, dari yang tercepat sampai solusi permanen.</p>
+<p>Printer menyala, kertas ada, tetapi Windows tetap menampilkan "Offline". Ikuti urutannya dan coba cetak setelah setiap langkah.</p>
+<h2>1. Pastikan printernya sendiri baik</h2>
+<p>Lihat layar atau lampunya: kertas, tinta, penutup terbuka. Matikan, cabut kabel listrik selama 30 detik, pasang lagi, lalu tunggu sampai siap.</p>
+<h2>2. Apakah di jaringan yang sama?</h2>
+<p>Untuk printer Wi-Fi, cetak halaman jaringannya dan bandingkan nama jaringan dengan yang ada di PC. Setelah ganti router, printer sering tertinggal di jaringan lama.</p>
+<h2>3. Kosongkan antrean</h2>
+<p>Buka <b>Pengaturan &gt; Bluetooth &amp; perangkat &gt; Printer &amp; pemindai</b>, pilih printer Anda, lalu buka antrean cetak. Batalkan semuanya. Satu tugas yang macet menahan semua tugas di belakangnya.</p>
+<h2>4. Matikan "Gunakan Printer Offline"</h2>
+<p>Opsi ini sengaja menahan semua tugas. Di jendela antrean klasik, letaknya di menu <b>Printer</b>. Beberapa versi baru tidak menampilkan menu itu. Untuk memeriksanya, buka PowerShell dan jalankan:</p>
+<pre><code>Get-CimInstance Win32_Printer | Select-Object Name, WorkOffline</code></pre>
+<p>Jika <code>WorkOffline</code> bernilai <code>True</code> pada printer Anda, itulah penyebabnya.</p>
+<h2>5. Mulai ulang layanan cetak</h2>
+<p>Tekan <b>Win+R</b>, ketik <code>services.msc</code>, klik kanan <b>Print Spooler</b>, lalu mulai ulang layanannya.</p>
+<h2>6. Jika offline lagi setiap beberapa hari</h2>
+<p>Buka <b>Properti printer &gt; Port</b>. Jika port yang dicentang diawali <b>WSD</b>, Windows mengandalkan penemuan jaringan dan bisa kehilangan printer. Tambahkan port jenis <b>Standard TCP/IP Port</b> dengan alamat IP printer, lalu tetapkan alamat itu di router.</p>
+<h2>Atau biarkan aplikasi yang memeriksa</h2>
+<p>Kami membuat TrayNest. Aplikasi ini menjalankan pemeriksaan tersebut, menjelaskan dengan kata sederhana apa yang salah, dan memperbaiki penyebab umum dengan satu tombol. Diagnosis dan perbaikan itu gratis.</p>
+<div class="cta"><img src="/img/traynest.png" alt="" width="56" height="56"><div><h3><a href="/id/traynest.html">TrayNest</a></h3><p>Printer offline? Temukan penyebabnya dan perbaiki</p></div><a class="btn" href="https://apps.microsoft.com/detail/9pkn3z23s50b?cid=web-id-g-traynest&amp;hl=id-ID">Gratis di Microsoft Store</a></div>
+</article>
+<h2>Panduan lain</h2><ul class="grid"><li><a href="/id/transfer-files-old-pc-to-new-pc.html"><img src="/img/movenest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Cara memindahkan data dari laptop lama ke laptop baru</h3></div></a></li><li><a href="/id/transfer-photos-from-phone-to-pc.html"><img src="/img/ferrynest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Cara memindahkan foto dari HP ke laptop, dengan atau tanpa kabel</h3></div></a></li><li><a href="/id/view-ip-camera-on-pc.html"><img src="/img/camnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Cara melihat CCTV di laptop atau PC Windows, tanpa cloud</h3></div></a></li></ul>
+</main>
+<footer><div class="w"><nav aria-label="Bahasa"><a href="/printer-offline-windows-11.html" lang="en" hreflang="en">English</a><a href="/de/printer-offline-windows-11.html" lang="de" hreflang="de">Deutsch</a><a href="/es/printer-offline-windows-11.html" lang="es" hreflang="es">Español</a><a href="/fr/printer-offline-windows-11.html" lang="fr" hreflang="fr">Français</a><b lang="id">Bahasa Indonesia</b><a href="/it/printer-offline-windows-11.html" lang="it" hreflang="it">Italiano</a><a href="/ja/printer-offline-windows-11.html" lang="ja" hreflang="ja">日本語</a><a href="/ko/printer-offline-windows-11.html" lang="ko" hreflang="ko">한국어</a><a href="/pl/printer-offline-windows-11.html" lang="pl" hreflang="pl">Polski</a><a href="/pt/printer-offline-windows-11.html" lang="pt" hreflang="pt">Português</a><a href="/ru/printer-offline-windows-11.html" lang="ru" hreflang="ru">Русский</a><a href="/vi/printer-offline-windows-11.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><p>&copy; 2026 Fledge Labs. <a href="mailto:fledgelabs@gmail.com">fledgelabs@gmail.com</a></p><p>Situs ini tidak memakai cookie, analitik, atau iklan. Windows, Microsoft Store, dan Microsoft 365 adalah merek dagang grup perusahaan Microsoft. Nama lain milik pemiliknya masing-masing. Fledge Labs adalah pengembang independen.</p></div></footer>
+</body>
+</html>

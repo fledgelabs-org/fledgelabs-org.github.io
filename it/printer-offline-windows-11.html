@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stampante offline in Windows 11: cosa fare</title>
+<meta name="description" content="La stampante è accesa ma Windows la segna offline. Controlla questi sei punti in ordine, dal più veloce a quello definitivo.">
+<link rel="canonical" href="https://fledgelabs-org.github.io/it/printer-offline-windows-11.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fledge Labs">
+<meta property="og:title" content="Stampante offline in Windows 11: cosa fare">
+<meta property="og:description" content="La stampante è accesa ma Windows la segna offline. Controlla questi sei punti in ordine, dal più veloce a quello definitivo.">
+<meta property="og:url" content="https://fledgelabs-org.github.io/it/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="en" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="de" href="https://fledgelabs-org.github.io/de/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="es" href="https://fledgelabs-org.github.io/es/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="fr" href="https://fledgelabs-org.github.io/fr/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="id" href="https://fledgelabs-org.github.io/id/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="it" href="https://fledgelabs-org.github.io/it/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ja" href="https://fledgelabs-org.github.io/ja/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ko" href="https://fledgelabs-org.github.io/ko/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pl" href="https://fledgelabs-org.github.io/pl/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pt" href="https://fledgelabs-org.github.io/pt/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ru" href="https://fledgelabs-org.github.io/ru/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="vi" href="https://fledgelabs-org.github.io/vi/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="x-default" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<meta property="og:image" content="https://fledgelabs-org.github.io/img/og-traynest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Stampante offline in Windows 11: cosa fare", "description": "La stampante è accesa ma Windows la segna offline. Controlla questi sei punti in ordine, dal più veloce a quello definitivo.", "inLanguage": "it", "datePublished": "2026-12-28", "dateModified": "2026-12-31", "mainEntityOfPage": "https://fledgelabs-org.github.io/it/printer-offline-windows-11.html", "image": "https://fledgelabs-org.github.io/img/og-traynest.jpg", "author": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}, "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fledge Labs", "item": "https://fledgelabs-org.github.io/it/"}, {"@type": "ListItem", "position": 2, "name": "Stampante offline in Windows 11: cosa fare"}]}]</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav class="w"><a class="b" href="/it/">Fledge Labs</a><a href="/it/#apps">App</a><a href="/it/#guides">Guide</a><a href="/it/#contact">Assistenza</a></nav></header>
+<main class="w">
+<article class="r">
+<h1>Stampante offline in Windows 11: cosa fare</h1>
+<p class="lede">La stampante è accesa ma Windows la segna offline. Controlla questi sei punti in ordine, dal più veloce a quello definitivo.</p>
+<p>La stampante è accesa, la carta c'è, e Windows dice ancora "Offline". Segui i passi in ordine e prova a stampare dopo ognuno.</p>
+<h2>1. Escludi la stampante stessa</h2>
+<p>Guarda il display o le spie: carta, inchiostro, sportello aperto. Spegnila, stacca la spina per 30 secondi, riaccendila e aspetta che sia pronta.</p>
+<h2>2. È sulla stessa rete?</h2>
+<p>Se è una stampante Wi-Fi, stampa la pagina di rete e confronta il nome della rete con quello del PC. Dopo un cambio di router spesso resta sulla rete vecchia.</p>
+<h2>3. Svuota la coda</h2>
+<p>Apri <b>Impostazioni &gt; Bluetooth e dispositivi &gt; Stampanti e scanner</b>, scegli la stampante e apri la coda di stampa. Annulla tutto. Un lavoro bloccato ferma tutti quelli dopo.</p>
+<h2>4. Disattiva "Usa stampante offline"</h2>
+<p>Questa opzione trattiene di proposito ogni lavoro. Nella finestra classica della coda si trova nel menu <b>Stampante</b>. Alcune versioni recenti non mostrano quel menu. Per verificare, apri PowerShell ed esegui:</p>
+<pre><code>Get-CimInstance Win32_Printer | Select-Object Name, WorkOffline</code></pre>
+<p>Se <code>WorkOffline</code> è <code>True</code> per la tua stampante, la causa è questa.</p>
+<h2>5. Riavvia il servizio di stampa</h2>
+<p>Premi <b>Win+R</b>, scrivi <code>services.msc</code>, fai clic destro su <b>Spooler di stampa</b> e scegli <b>Riavvia</b>.</p>
+<h2>6. Se succede di nuovo ogni pochi giorni</h2>
+<p>Apri <b>Proprietà stampante &gt; Porte</b>. Se la porta selezionata inizia con <b>WSD</b>, Windows si affida al rilevamento di rete e può perdere la stampante. Aggiungi una porta di tipo <b>Standard TCP/IP Port</b> con l'indirizzo IP della stampante e assegnale un indirizzo fisso nel router.</p>
+<h2>Oppure fai controllare a un'app</h2>
+<p>Noi creiamo TrayNest. Fa questi controlli al posto tuo, spiega con parole semplici che cosa non va e corregge le cause comuni con un clic. La diagnosi e queste correzioni sono gratis.</p>
+<div class="cta"><img src="/img/traynest.png" alt="" width="56" height="56"><div><h3><a href="/it/traynest.html">TrayNest</a></h3><p>Stampante offline? Trova la causa e risolvi</p></div><a class="btn" href="https://apps.microsoft.com/detail/9pkn3z23s50b?cid=web-it-g-traynest&amp;hl=it-IT">Gratis su Microsoft Store</a></div>
+</article>
+<h2>Altre guide</h2><ul class="grid"><li><a href="/it/transfer-files-old-pc-to-new-pc.html"><img src="/img/movenest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Trasferire file da un PC all&#x27;altro senza cloud</h3></div></a></li><li><a href="/it/transfer-photos-from-phone-to-pc.html"><img src="/img/ferrynest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Come trasferire foto dal telefono al PC, con o senza cavo</h3></div></a></li><li><a href="/it/view-ip-camera-on-pc.html"><img src="/img/camnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Come vedere una telecamera IP su PC con Windows, senza cloud</h3></div></a></li></ul>
+</main>
+<footer><div class="w"><nav aria-label="Lingua"><a href="/printer-offline-windows-11.html" lang="en" hreflang="en">English</a><a href="/de/printer-offline-windows-11.html" lang="de" hreflang="de">Deutsch</a><a href="/es/printer-offline-windows-11.html" lang="es" hreflang="es">Español</a><a href="/fr/printer-offline-windows-11.html" lang="fr" hreflang="fr">Français</a><a href="/id/printer-offline-windows-11.html" lang="id" hreflang="id">Bahasa Indonesia</a><b lang="it">Italiano</b><a href="/ja/printer-offline-windows-11.html" lang="ja" hreflang="ja">日本語</a><a href="/ko/printer-offline-windows-11.html" lang="ko" hreflang="ko">한국어</a><a href="/pl/printer-offline-windows-11.html" lang="pl" hreflang="pl">Polski</a><a href="/pt/printer-offline-windows-11.html" lang="pt" hreflang="pt">Português</a><a href="/ru/printer-offline-windows-11.html" lang="ru" hreflang="ru">Русский</a><a href="/vi/printer-offline-windows-11.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><p>&copy; 2026 Fledge Labs. <a href="mailto:fledgelabs@gmail.com">fledgelabs@gmail.com</a></p><p>Questo sito non usa cookie, analisi o pubblicità. Windows, Microsoft Store e Microsoft 365 sono marchi del gruppo Microsoft. Gli altri nomi appartengono ai rispettivi proprietari. Fledge Labs è indipendente.</p></div></footer>
+</body>
+</html>

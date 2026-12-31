@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer offline in Windows 11: how to fix it</title>
+<meta name="description" content="Your printer is on but Windows says offline. Check these six things in order, from the quickest to the one that fixes it for good.">
+<link rel="canonical" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fledge Labs">
+<meta property="og:title" content="Printer offline in Windows 11: how to fix it">
+<meta property="og:description" content="Your printer is on but Windows says offline. Check these six things in order, from the quickest to the one that fixes it for good.">
+<meta property="og:url" content="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="en" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="de" href="https://fledgelabs-org.github.io/de/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="es" href="https://fledgelabs-org.github.io/es/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="fr" href="https://fledgelabs-org.github.io/fr/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="id" href="https://fledgelabs-org.github.io/id/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="it" href="https://fledgelabs-org.github.io/it/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ja" href="https://fledgelabs-org.github.io/ja/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ko" href="https://fledgelabs-org.github.io/ko/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pl" href="https://fledgelabs-org.github.io/pl/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="pt" href="https://fledgelabs-org.github.io/pt/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="ru" href="https://fledgelabs-org.github.io/ru/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="vi" href="https://fledgelabs-org.github.io/vi/printer-offline-windows-11.html">
+<link rel="alternate" hreflang="x-default" href="https://fledgelabs-org.github.io/printer-offline-windows-11.html">
+<meta property="og:image" content="https://fledgelabs-org.github.io/img/og-traynest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Printer offline in Windows 11: how to fix it", "description": "Your printer is on but Windows says offline. Check these six things in order, from the quickest to the one that fixes it for good.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-31", "mainEntityOfPage": "https://fledgelabs-org.github.io/printer-offline-windows-11.html", "image": "https://fledgelabs-org.github.io/img/og-traynest.jpg", "author": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}, "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fledge Labs", "item": "https://fledgelabs-org.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Printer offline in Windows 11: how to fix it"}]}]</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav class="w"><a class="b" href="/">Fledge Labs</a><a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/#contact">Support</a></nav></header>
+<main class="w">
+<article class="r">
+<h1>Printer says “Offline” in Windows 11</h1>
+<p class="lede">Your printer is on but Windows says offline. Check these six things in order, from the quickest to the one that fixes it for good.</p>
+<p>The printer is on, the paper is in, and Windows still says Offline. Go through these in order and try a print after each one.</p>
+<h2>1. Rule out the printer itself</h2>
+<p>Look at its own screen or lights for paper, ink or an open cover. Turn it off, unplug it for 30 seconds, plug it back in and wait until it is ready.</p>
+<h2>2. Check it is on the same network</h2>
+<p>For a Wi-Fi printer, print or open its network page and compare the network name with the one on your PC. Printers often stay on an old network after a new router arrives.</p>
+<h2>3. Clear the queue</h2>
+<p>Open <b>Settings &gt; Bluetooth &amp; devices &gt; Printers &amp; scanners</b>, choose your printer, then <b>Open print queue</b>. Cancel everything in the list. One stuck job blocks all the ones behind it.</p>
+<h2>4. Turn off “Use printer offline”</h2>
+<p>Windows has a switch that holds every job on purpose. In the classic queue window it is in the <b>Printer</b> menu. Some newer versions of the queue window don't show that menu. To check without it, open PowerShell and run:</p>
+<pre><code>Get-CimInstance Win32_Printer | Select-Object Name, WorkOffline</code></pre>
+<p>If <code>WorkOffline</code> is <code>True</code> for your printer, that switch is the cause.</p>
+<h2>5. Restart the print service</h2>
+<p>Press <b>Win+R</b>, type <code>services.msc</code>, find <b>Print Spooler</b>, right-click it and choose <b>Restart</b>.</p>
+<h2>6. If it goes offline again every few days</h2>
+<p>Open <b>Printer properties &gt; Ports</b>. If the ticked port starts with <b>WSD</b>, Windows is relying on network discovery, which can lose the printer. Choose <b>Add Port &gt; Standard TCP/IP Port</b> and enter the printer's IP address. Then give the printer a fixed address in your router so it doesn't change.</p>
+<h2>Or let an app run the checks</h2>
+<p>We make TrayNest, which runs these checks for you, says in plain words which one failed, and fixes the common ones with a button. The diagnosis and those fixes are free.</p>
+<div class="cta"><img src="/img/traynest.png" alt="" width="56" height="56"><div><h3><a href="/traynest.html">TrayNest</a></h3><p>Finds out why the printer won&#x27;t print, and fixes the usual causes.</p></div><a class="btn" href="https://apps.microsoft.com/detail/9pkn3z23s50b?cid=web-g-printer-offline-windows-11">Get it free from Microsoft Store</a></div>
+</article>
+<h2>More guides</h2><ul class="grid"><li><a href="/transfer-files-old-pc-to-new-pc.html"><img src="/img/movenest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Move your files from the old PC to the new one</h3><p>Windows dropped its PC to PC transfer. What still works.</p></div></a></li><li><a href="/transfer-photos-from-phone-to-pc.html"><img src="/img/ferrynest.png" alt="" width="48" height="48" loading="lazy"><div><h3>Transfer photos from your phone to your PC</h3><p>USB cable, cloud, Bluetooth or Wi-Fi: which one to pick.</p></div></a></li><li><a href="/view-ip-camera-on-pc.html"><img src="/img/camnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>View your IP camera on a Windows PC</h3><p>The maker&#x27;s program, VLC, or a viewer app.</p></div></a></li></ul>
+</main>
+<footer><div class="w"><nav aria-label="Language"><b lang="en">English</b><a href="/de/printer-offline-windows-11.html" lang="de" hreflang="de">Deutsch</a><a href="/es/printer-offline-windows-11.html" lang="es" hreflang="es">Español</a><a href="/fr/printer-offline-windows-11.html" lang="fr" hreflang="fr">Français</a><a href="/id/printer-offline-windows-11.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/it/printer-offline-windows-11.html" lang="it" hreflang="it">Italiano</a><a href="/ja/printer-offline-windows-11.html" lang="ja" hreflang="ja">日本語</a><a href="/ko/printer-offline-windows-11.html" lang="ko" hreflang="ko">한국어</a><a href="/pl/printer-offline-windows-11.html" lang="pl" hreflang="pl">Polski</a><a href="/pt/printer-offline-windows-11.html" lang="pt" hreflang="pt">Português</a><a href="/ru/printer-offline-windows-11.html" lang="ru" hreflang="ru">Русский</a><a href="/vi/printer-offline-windows-11.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><p>&copy; 2026 Fledge Labs. <a href="mailto:fledgelabs@gmail.com">fledgelabs@gmail.com</a></p><p>This site has no cookies, analytics or ads. Windows, Microsoft Store and Microsoft 365 are trademarks of the Microsoft group of companies. Other names belong to their owners. Fledge Labs is independent.</p></div></footer>
+</body>
+</html>

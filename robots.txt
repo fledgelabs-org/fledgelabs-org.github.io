@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fledgelabs-org.github.io/sitemap.xml

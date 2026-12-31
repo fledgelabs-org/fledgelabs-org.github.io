@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대용량 텍스트 파일 열기: 용량 큰 txt, 로그 파일 보는 법</title>
+<meta name="description" content="메모장이 멈출 만큼 큰 파일은 PowerShell로 필요한 부분만 읽거나, 파일 전체를 불러오지 않는 뷰어로 여세요. 명령어 예시와 프로그램 고르는 법을 정리했습니다.">
+<link rel="canonical" href="https://fledgelabs-org.github.io/ko/open-large-log-files-windows.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fledge Labs">
+<meta property="og:title" content="대용량 텍스트 파일 열기: 용량 큰 txt, 로그 파일 보는 법">
+<meta property="og:description" content="메모장이 멈출 만큼 큰 파일은 PowerShell로 필요한 부분만 읽거나, 파일 전체를 불러오지 않는 뷰어로 여세요. 명령어 예시와 프로그램 고르는 법을 정리했습니다.">
+<meta property="og:url" content="https://fledgelabs-org.github.io/ko/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="en" href="https://fledgelabs-org.github.io/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="de" href="https://fledgelabs-org.github.io/de/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="es" href="https://fledgelabs-org.github.io/es/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="fr" href="https://fledgelabs-org.github.io/fr/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="id" href="https://fledgelabs-org.github.io/id/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="it" href="https://fledgelabs-org.github.io/it/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ja" href="https://fledgelabs-org.github.io/ja/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ko" href="https://fledgelabs-org.github.io/ko/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="pl" href="https://fledgelabs-org.github.io/pl/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="pt" href="https://fledgelabs-org.github.io/pt/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="ru" href="https://fledgelabs-org.github.io/ru/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="vi" href="https://fledgelabs-org.github.io/vi/open-large-log-files-windows.html">
+<link rel="alternate" hreflang="x-default" href="https://fledgelabs-org.github.io/open-large-log-files-windows.html">
+<meta property="og:image" content="https://fledgelabs-org.github.io/img/og-textnest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "대용량 텍스트 파일 열기: 용량 큰 txt, 로그 파일 보는 법", "description": "메모장이 멈출 만큼 큰 파일은 PowerShell로 필요한 부분만 읽거나, 파일 전체를 불러오지 않는 뷰어로 여세요. 명령어 예시와 프로그램 고르는 법을 정리했습니다.", "inLanguage": "ko", "datePublished": "2026-12-28", "dateModified": "2026-12-31", "mainEntityOfPage": "https://fledgelabs-org.github.io/ko/open-large-log-files-windows.html", "image": "https://fledgelabs-org.github.io/img/og-textnest.jpg", "author": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}, "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "큰 로그 파일 여는 방법: 메모장으로 안 열릴 때 (윈도우 11)", "description": "메모장으로 열기에 너무 큰 로그나 TXT 파일을 여는 방법. PowerShell로 끝부분을 읽거나 1,400만 줄을 뷰어에서 걸러 보세요.", "thumbnailUrl": "https://fledgelabs-org.github.io/img/v-kHz8ezy9344.webp", "uploadDate": "2026-12-31T12:00:00+07:00", "duration": "PT1M20S", "embedUrl": "https://www.youtube.com/embed/kHz8ezy9344", "url": "https://www.youtube.com/watch?v=kHz8ezy9344", "publisher": {"@type": "Organization", "name": "Fledge Labs", "url": "https://fledgelabs-org.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fledge Labs", "item": "https://fledgelabs-org.github.io/ko/"}, {"@type": "ListItem", "position": 2, "name": "대용량 텍스트 파일 열기: 용량 큰 txt, 로그 파일 보는 법"}]}]</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><nav class="w"><a class="b" href="/ko/">Fledge Labs</a><a href="/ko/#apps">앱</a><a href="/ko/#guides">가이드</a><a href="/ko/#contact">지원</a></nav></header>
+<main class="w">
+<article class="r">
+<h1>대용량 텍스트 파일 열기: 용량 큰 txt, 로그 파일 보는 법</h1>
+<p class="lede">메모장이 멈출 만큼 큰 파일은 PowerShell로 필요한 부분만 읽거나, 파일 전체를 불러오지 않는 뷰어로 여세요. 명령어 예시와 프로그램 고르는 법을 정리했습니다.</p>
+<figure class="v"><iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=ko&gt;&lt;style&gt;*{margin:0}img{width:100%;height:100vh;object-fit:cover;display:block}b{position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:#fff;color:#5b3fd1;box-shadow:0 2px 12px #0006;font:26px/54px sans-serif;text-align:center}a:focus-visible b{outline:4px solid #ffd54a}&lt;/style&gt;&lt;a href=&#x27;https://www.youtube-nocookie.com/embed/kHz8ezy9344?autoplay=1&amp;hl=ko&amp;cc_load_policy=1&amp;cc_lang_pref=ko&#x27; aria-label=&quot;큰 로그 파일 여는 방법: 메모장으로 안 열릴 때 (윈도우 11)&quot;&gt;&lt;img src=&#x27;/img/v-kHz8ezy9344.webp&#x27; alt=&#x27;&#x27;&gt;&lt;b&gt;&amp;#9654;&lt;/b&gt;&lt;/a&gt;" title="큰 로그 파일 여는 방법: 메모장으로 안 열릴 때 (윈도우 11)" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption>큰 로그 파일 여는 방법: 메모장으로 안 열릴 때 (윈도우 11) · 1:20 · <a href="https://youtu.be/kHz8ezy9344">YouTube</a></figcaption></figure>
+<p>메모장으로 열지 마세요. PC에 이미 있는 PowerShell로 필요한 부분만 읽거나, 파일 전체를 메모리에 불러오지 않는 뷰어를 쓰면 됩니다. .log 파일은 일반 텍스트라서 .log, .txt, .csv 모두 방법이 같습니다.</p>
+<div class="t"><table><thead><tr><th>하고 싶은 일</th><th>쓸 도구</th></tr></thead><tbody><tr><td>작은 파일 읽기</td><td>메모장: 마우스 오른쪽 단추, <b>연결 프로그램</b></td></tr><tr><td>처음이나 마지막 줄 보기</td><td>PowerShell</td></tr><tr><td>특정 단어가 있는 줄만 뽑기</td><td>PowerShell</td></tr><tr><td>스크롤하고 검색하며 비교하기</td><td>klogg나 TextNest 같은 대용량 파일 뷰어</td></tr></tbody></table></div>
+<h2>일반 편집기가 멈추는 이유</h2>
+<p>많은 편집기는 파일을 끝까지 읽은 뒤에야 쓸 수 있습니다. 수백 MB면 오래 걸리고, 몇 GB면 메모리가 모자랄 수 있습니다. 엑셀도 답이 아닙니다. 시트 하나는 1,048,576행에서 끝납니다.</p>
+<h2>PowerShell로 읽기</h2>
+<p>파일 탐색기에서 폴더를 열고 주소 표시줄을 클릭한 다음 <code>powershell</code>을 입력하고 Enter를 누르세요. <code>app.log</code>는 내 파일 이름으로 바꾸세요.</p>
+<p>처음 50줄과 마지막 50줄을 봅니다.</p>
+<pre><code>Get-Content app.log -TotalCount 50
+Get-Content app.log -Tail 50</code></pre>
+<p>새로 기록되는 줄을 바로 봅니다. Ctrl+C로 멈춥니다.</p>
+<pre><code>Get-Content app.log -Tail 20 -Wait</code></pre>
+<p>ERROR가 들어 있는 줄만 작은 파일로 저장합니다.</p>
+<pre><code>Select-String -Path app.log -Pattern "ERROR" | ForEach-Object Line | Set-Content errors.txt</code></pre>
+<p>몇 GB짜리 파일이라면 마지막 명령은 몇 분 걸릴 수 있습니다.</p>
+<h2>대용량 파일 뷰어로 열기</h2>
+<p><b>klogg</b>는 무료 오픈 소스 프로그램입니다. 디스크에서 바로 읽고 검색 결과를 두 번째 창에 보여 줍니다. 편집은 할 수 없습니다.</p>
+<p><b>TextNest</b>는 저희가 만드는 유료 앱이며 7일 동안 무료로 써 볼 수 있습니다. 최신 SSD에서 한 자체 테스트에서 1,430만 줄짜리 1GB 로그의 첫 줄이 약 0.2초 만에 나타났습니다. 입력하면서 줄을 거르고, 줄 번호로 이동하고, 기록 중인 로그를 따라가고, 편집해서 저장할 수도 있습니다. 체험이 끝난 뒤에도 열기, 검색, 필터는 계속 쓸 수 있고, 편집하려면 한 번 구매해야 합니다.</p>
+<h2>제대로 보이지 않을 때</h2>
+<ul><li><b>한글이 깨져 보입니다.</b> <code>Get-Content</code> 명령에 <code>-Encoding UTF8</code>을 붙이세요.</li><li><b>파일이 사용 중이라고 나옵니다.</b> 기록하는 프로그램이 파일을 잠갔을 수 있습니다. 파일을 복사해서 사본을 여세요.</li><li><b>줄바꿈 없이 한 줄뿐입니다.</b> 줄바꿈 없이 내보낸 파일도 있습니다. 줄 단위 명령은 소용이 없으니 다른 형식으로 받으세요.</li></ul>
+<h2>로그를 다른 사람에게 보내기 전에</h2>
+<p>로그에는 사용자 이름, 주소, 액세스 키가 들어 있을 수 있습니다. 필요한 줄만 보내고, 보내기 전에 먼저 읽어 보세요.</p>
+<div class="cta"><img src="/img/textnest.png" alt="" width="56" height="56"><div><h3><a href="/ko/textnest.html">TextNest</a></h3><p>대용량 로그·텍스트 파일 바로 열기</p></div><a class="btn" href="https://apps.microsoft.com/detail/9npcpkdg0jgf?cid=web-ko-g-textnest&amp;hl=ko-KR">Microsoft Store에서 무료로 써 보기</a></div>
+</article>
+<h2>다른 가이드</h2><ul class="grid"><li><a href="/ko/how-to-get-a-desktop-pet-on-windows.html"><img src="/img/slimenest.png" alt="" width="48" height="48" loading="lazy"><div><h3>윈도우 11 바탕화면 펫 설치하고 지우는 방법</h3></div></a></li><li><a href="/ko/open-xlsx-without-office.html"><img src="/img/cellnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>엑셀 없이 엑셀 파일(XLSX) 여는 방법</h3></div></a></li><li><a href="/ko/open-visio-files-without-visio.html"><img src="/img/diagramnest.png" alt="" width="48" height="48" loading="lazy"><div><h3>VSDX 파일 여는 방법, Visio 없이 보고 편집하기</h3></div></a></li></ul>
+</main>
+<footer><div class="w"><nav aria-label="언어"><a href="/open-large-log-files-windows.html" lang="en" hreflang="en">English</a><a href="/de/open-large-log-files-windows.html" lang="de" hreflang="de">Deutsch</a><a href="/es/open-large-log-files-windows.html" lang="es" hreflang="es">Español</a><a href="/fr/open-large-log-files-windows.html" lang="fr" hreflang="fr">Français</a><a href="/id/open-large-log-files-windows.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/it/open-large-log-files-windows.html" lang="it" hreflang="it">Italiano</a><a href="/ja/open-large-log-files-windows.html" lang="ja" hreflang="ja">日本語</a><b lang="ko">한국어</b><a href="/pl/open-large-log-files-windows.html" lang="pl" hreflang="pl">Polski</a><a href="/pt/open-large-log-files-windows.html" lang="pt" hreflang="pt">Português</a><a href="/ru/open-large-log-files-windows.html" lang="ru" hreflang="ru">Русский</a><a href="/vi/open-large-log-files-windows.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav><p>&copy; 2026 Fledge Labs. <a href="mailto:fledgelabs@gmail.com">fledgelabs@gmail.com</a></p><p>이 사이트는 쿠키, 분석 도구, 광고를 사용하지 않습니다. Windows, Microsoft Store, Microsoft 365는 Microsoft 그룹의 상표입니다. 다른 이름은 각 소유자의 것입니다. Fledge Labs는 독립 개발사입니다.</p></div></footer>
+</body>
+</html>
